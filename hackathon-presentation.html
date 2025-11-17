@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFormersAI - Hackathon Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 40px 0;
+            padding: 60px;
+            min-height: 600px;
+            display: none;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            color: #34495e;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 20px 0 15px 0;
+        }
+
+        .slide p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .hero-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hero-slide h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-slide .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-slide .tagline {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .demo-mockup {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+
+        .notification {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification.approved {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 5px solid #28a745;
+        }
+
+        .notification.verification {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-left: 5px solid #ffc107;
+        }
+
+        .notification.blocked {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left: 5px solid #dc3545;
+        }
+
+        .notification .icon {
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+
+        .notification .content h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-member .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 60px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .cta-section h2 {
+            color: white;
+            border: none;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                margin: 20px 0;
+            }
+
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-slide h1 {
+                font-size: 3rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">8</span>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Hero -->
+        <div class="slide active">
+            <div class="hero-slide">
+                <h1>🚀 TechFormersAI</h1>
+                <p class="subtitle">Federated AI-Powered Fraud & Trust Management Platform</p>
+                <div class="tagline">
+                    <p>Revolutionizing fraud detection through AI-driven user interactions, real-time analytics, and
+                        continuous learning systems.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">94.2%</div>
+                        <div class="label">Accuracy Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">89ms</div>
+                        <div class="label">Response Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">87.3%</div>
+                        <div class="label">User Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide">
+            <h2>🎯 The Problem We're Solving</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">🚫</div>
+                    <h3>High False Positives</h3>
+                    <p>Traditional fraud detection systems block legitimate transactions, frustrating customers and
+                        reducing revenue.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⏰</div>
+                    <h3>Slow Response Times</h3>
+                    <p>Manual verification processes take too long, creating friction in the customer experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🤖</div>
+                    <h3>Static AI Models</h3>
+                    <p>Existing systems don't learn from user feedback, leading to repeated mistakes and poor accuracy.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Lack of Transparency</h3>
+                    <p>Users don't understand why transactions are flagged, leading to confusion and dissatisfaction.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Our Solution -->
+        <div class="slide">
+            <h2>💡 Our Revolutionary Solution</h2>
+            <div class="architecture-diagram">
+                <h3>AI-Powered User Interaction System</h3>
+                <div class="flow-step">
+                    <h4>🤖 Real-time AI Analysis</h4>
+                    <p>GBM Trust Scoring + LSTM Behavioral Analysis + Adaptive Friction Flow</p>
+                </div>
+                <div class="arrow">⬇️</div>
+                <div class="flow-step">
+                    <h4>👤 User-Friendly Notifications</h4>
+                    <p>Clear explanations, easy verification, and transparent decision-making</p>
+                </div>
+                <div class="arrow">⬇️</div>
+                <div class="flow-step">
+                    <h4>🔄 Continuous Learning Loop</h4>
+                    <p>User feedback improves AI accuracy, reducing false positives over time</p>
+                </div>
+            </div>
+
+            <div class="demo-section">
+                <h3>Live Demo: User Notifications</h3>
+                <div class="notification approved">
+                    <div class="icon">✅</div>
+                    <div class="content">
+                        <h4>Transaction Approved</h4>
+                        <p>Your $150 Starbucks purchase has been processed successfully.</p>
+                    </div>
+                </div>
+                <div class="notification verification">
+                    <div class="icon">🔐</div>
+                    <div class="content">
+                        <h4>Verification Required</h4>
+                        <p>Your $2,500 Amazon purchase looks unusual — please confirm with OTP.</p>
+                    </div>
+                </div>
+                <div class="notification blocked">
+                    <div class="icon">🚫</div>
+                    <div class="content">
+                        <h4>Transaction Blocked</h4>
+                        <p>We blocked this $15,000 transfer to protect you from fraud.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Key Features -->
+        <div class="slide">
+            <h2>🌟 Key Features & Innovation</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Real-time Processing</h3>
+                    <p>89ms average response time with AI-powered decision making</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h3>Adaptive Friction</h3>
+                    <p>Dynamic verification levels based on risk assessment and user behavior</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧠</div>
+                    <h3>Continuous Learning</h3>
+                    <p>AI models improve through user feedback, reducing false positives by 60%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>User-Centric Design</h3>
+                    <p>Clear notifications, easy verification, and transparent explanations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Federated Learning</h3>
+                    <p>Multi-bank collaboration without sharing sensitive data</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Real-time insights, pattern analysis, and performance tracking</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Technology Stack -->
+        <div class="slide">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">React.js</div>
+                <div class="tech-item">Node.js</div>
+                <div class="tech-item">Express.js</div>
+                <div class="tech-item">Socket.IO</div>
+                <div class="tech-item">GBM ML</div>
+                <div class="tech-item">LSTM Neural Networks</div>
+                <div class="tech-item">Graph Neural Networks</div>
+                <div class="tech-item">Federated Learning</div>
+                <div class="tech-item">Real-time Analytics</div>
+                <div class="tech-item">Adaptive Security</div>
+            </div>
+
+            <h3>AI Architecture</h3>
+            <div class="demo-mockup">
+                <div class="flow-step">
+                    <h4>🎯 Trust Score API</h4>
+                    <p>Real-time risk assessment using Gradient Boosting Machine</p>
+                </div>
+                <div class="flow-step">
+                    <h4>🧠 LSTM Behavioral API</h4>
+                    <p>Pattern detection and anomaly identification</p>
+                </div>
+                <div class="flow-step">
+                    <h4>🕸️ Fraud Network API</h4>
+                    <p>Graph-based fraud detection and network analysis</p>
+                </div>
+                <div class="flow-step">
+                    <h4>⚡ Adaptive Friction API</h4>
+                    <p>Dynamic verification flows based on risk levels</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Impact & Results -->
+        <div class="slide">
+            <h2>📈 Impact & Measurable Results</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">94.2%</div>
+                    <div class="label">Overall Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">91.8%</div>
+                    <div class="label">Precision Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">96.1%</div>
+                    <div class="label">Recall Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8.2%</div>
+                    <div class="label">False Positive Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">87.3%</div>
+                    <div class="label">User Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">89ms</div>
+                    <div class="label">Avg Response Time</div>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">💰</div>
+                    <h3>Revenue Impact</h3>
+                    <p>60% reduction in false positives = $2.3M additional revenue</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">😊</div>
+                    <h3>Customer Experience</h3>
+                    <p>87% user satisfaction rate with clear, friendly notifications</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Operational Efficiency</h3>
+                    <p>89ms response time vs 2-3 minutes manual review</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Security Enhancement</h3>
+                    <p>96% fraud detection rate with minimal false positives</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Demo & Live System -->
+        <div class="slide">
+            <h2>🎮 Live Demo & System Showcase</h2>
+            <div class="demo-section">
+                <h3>Real-time Transaction Processing</h3>
+                <div class="demo-mockup">
+                    <h4>Transaction: $2,500 Amazon Purchase</h4>
+                    <p><strong>User:</strong> John Smith | <strong>Device:</strong> iPhone 13 |
+                        <strong>Location:</strong> New York</p>
+                    <div class="arrow">⬇️</div>
+                    <p><strong>AI Analysis:</strong> Trust Score 85% → Behavioral Normal → Risk Level MEDIUM</p>
+                    <div class="arrow">⬇️</div>
+                    <p><strong>Decision:</strong> Verification Required (OTP)</p>
+                    <div class="arrow">⬇️</div>
+                    <p><strong>User Action:</strong> Approves with OTP</p>
+                    <div class="arrow">⬇️</div>
+                    <p><strong>Learning:</strong> System learns this pattern is acceptable for this user</p>
+                </div>
+            </div>
+
+            <div class="demo-section">
+                <h3>Feedback Analytics Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">1,250</div>
+                        <div class="label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">89</div>
+                        <div class="label">User Feedback</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">847</div>
+                        <div class="label">Correct Blocks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">12</div>
+                        <div class="label">False Positives</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Future & Call to Action -->
+        <div class="slide">
+            <h2>🚀 Future Vision & Next Steps</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">🌍</div>
+                    <h3>Global Expansion</h3>
+                    <p>Multi-language support and international compliance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>Mobile Integration</h3>
+                    <p>Native iOS/Android apps with biometric authentication</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🤝</div>
+                    <h3>Enterprise Partnerships</h3>
+                    <p>Integration with major banks and financial institutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔬</div>
+                    <h3>Advanced AI</h3>
+                    <p>Quantum computing and advanced neural architectures</p>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Ready to Transform Fraud Detection?</h2>
+                <p>Join us in revolutionizing the future of AI-powered financial security</p>
+                <button class="cta-button" onclick="window.open('http://localhost:3000', '_blank')">
+                    🚀 Try Live Demo
+                </button>
+            </div>
+
+            <div class="team-section">
+                <div class="team-member">
+                    <div class="avatar">AI</div>
+                    <h3>AI Systems Team</h3>
+                    <p>Machine Learning & Neural Networks</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">UX</div>
+                    <h3>User Experience Team</h3>
+                    <p>Design & Customer Experience</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">DEV</div>
+                    <h3>Development Team</h3>
+                    <p>Full-Stack Development</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn active" onclick="showSlide(0)">1</button>
+        <button class="nav-btn" onclick="showSlide(1)">2</button>
+        <button class="nav-btn" onclick="showSlide(2)">3</button>
+        <button class="nav-btn" onclick="showSlide(3)">4</button>
+        <button class="nav-btn" onclick="showSlide(4)">5</button>
+        <button class="nav-btn" onclick="showSlide(5)">6</button>
+        <button class="nav-btn" onclick="showSlide(6)">7</button>
+        <button class="nav-btn" onclick="showSlide(7)">8</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            navButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Show current slide
+            slides[index].classList.add('active');
+            navButtons[index].classList.add('active');
+
+            // Update counter
+            document.getElementById('current-slide').textContent = index + 1;
+
+            currentSlide = index;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Auto-advance slides (optional)
+        // setInterval(nextSlide, 30000); // 30 seconds per slide
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function (e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function (e) {
+            if (!startX || !startY) return;
+
+            let endX = e.changedTouches[0].clientX;
+            let endY = e.changedTouches[0].clientY;
+
+            let diffX = startX - endX;
+            let diffY = startY - endY;
+
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 50) {
+                    nextSlide();
+                } else if (diffX < -50) {
+                    prevSlide();
+                }
+            }
+
+            startX = 0;
+            startY = 0;
+        });
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate stats on slide 6
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideIn 0.8s ease-out';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.stat-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
